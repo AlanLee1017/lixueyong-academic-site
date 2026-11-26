@@ -128,6 +128,18 @@ a {
   color: var(--red);
 }
 
+.menu-toggle {
+  display: none;
+  width: 2.7rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1 "Avenir Next", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+
 .lang-toggle,
 .button {
   display: inline-flex;
@@ -598,11 +610,41 @@ html[data-lang="en"] .t-zh {
 
 @media (max-width: 860px) {
   .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    position: sticky;
   }
 
   .top-nav {
-    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0.7rem;
+    right: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    border: 0 solid var(--line-strong);
+    background: rgba(248, 251, 250, 0.97);
+    box-shadow: var(--shadow);
+    transition: max-height 180ms ease, padding 180ms ease, border-width 180ms ease;
+  }
+
+  .site-header.nav-open .top-nav {
+    max-height: 18rem;
+    padding: 0.35rem 0;
+    border-width: 0 1px 1px;
+  }
+
+  .top-nav a {
+    padding: 0.65rem 0.9rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero {

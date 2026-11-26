@@ -4,14 +4,6 @@
 - **Xiamen University · Political Economy** (M.A., 2019.09 - 2021.06)
 - **Jiangxi University of Finance and Economics · Finance** (B.A., 2015.09 - 2019.06)
 
-## Research Interests
-
-- Individual consumption and investment behavior
-- Labor mobility
-- Banking reform
-- Corporate finance
-- Data elements
-
 ## Publications
 
 1. Li, Jianan; Li, Xueyong. "Platform Accessibility and the Digital Divide." *China Economic Quarterly*, 2025(4): 943-960. (Cover article; corresponding author)

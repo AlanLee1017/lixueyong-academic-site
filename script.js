@@ -1,17 +1,37 @@
 (() => {
   const root = document.documentElement;
   const langBtn = document.getElementById("lang-toggle");
+  const menuToggle = document.getElementById("menu-toggle");
+  const siteNav = document.getElementById("site-navigation");
   const year = document.getElementById("year");
   const zhContainer = document.getElementById("content-zh");
   const enContainer = document.getElementById("content-en");
 
-  year.textContent = String(new Date().getFullYear());
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  const closeMenu = () => {
+    if (!menuToggle || !siteNav) return;
+    document.querySelector(".site-header")?.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "打开导航菜单");
+  };
+
+  if (menuToggle && siteNav) {
+    menuToggle.addEventListener("click", () => {
+      const open = document.querySelector(".site-header")?.classList.toggle("nav-open");
+      menuToggle.setAttribute("aria-expanded", String(Boolean(open)));
+      menuToggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+    });
+    siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  }
 
   const setLang = (lang) => {
     root.dataset.lang = lang;
     root.lang = lang === "zh" ? "zh-CN" : "en";
-    langBtn.textContent = lang === "zh" ? "EN" : "中";
-    langBtn.setAttribute("aria-label", lang === "zh" ? "切换到英文" : "Switch to Chinese");
+    if (langBtn) {
+      langBtn.textContent = lang === "zh" ? "EN" : "中";
+      langBtn.setAttribute("aria-label", lang === "zh" ? "切换到英文" : "Switch to Chinese");
+    }
     document.querySelectorAll("[data-anchor]").forEach((link) => {
       link.setAttribute("href", `#${lang}-${link.dataset.anchor}`);
     });
@@ -127,14 +147,18 @@
     }
   };
 
-  langBtn.addEventListener("click", () => {
-    setLang(root.dataset.lang === "zh" ? "en" : "zh");
-  });
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      setLang(root.dataset.lang === "zh" ? "en" : "zh");
+    });
+  }
 
-  setLang("zh");
+  if (langBtn) setLang("zh");
 
-  Promise.all([
-    loadMarkdown("content.zh.md", zhContainer, "正文加载失败", "zh"),
-    loadMarkdown("content.en.md", enContainer, "Content unavailable", "en"),
-  ]);
+  if (zhContainer && enContainer) {
+    Promise.all([
+      loadMarkdown("content.zh.md", zhContainer, "正文加载失败", "zh"),
+      loadMarkdown("content.en.md", enContainer, "Content unavailable", "en"),
+    ]);
+  }
 })();
